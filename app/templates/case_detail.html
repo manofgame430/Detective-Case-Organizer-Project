@@ -1,0 +1,280 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ case.title }}{% endblock %}
+
+{% block body %}
+
+<main>
+
+    <a href="{% url 'home' %}">Back to Dashboard</a>
+
+    <h1>{{ case.title }}</h1>
+
+    <p>Case Number: {{ case.case_number }}</p>
+
+    <p>{{ case.description }}</p>
+
+    <p class="secondary">
+        Created: {{ case.created_at }}
+    </p>
+
+    <hr>
+
+    <h2>Global Case File</h2>
+
+    {% if is_supervisor %}
+
+        <a class="button"
+           href="{% url 'invite_investigator' case.id %}">
+            Invite Investigator
+        </a>
+
+        <a class="button"
+           href="{% url 'add_case_entry' case.id %}">
+            Add Information
+        </a>
+
+    {% else %}
+
+        <a class="button"
+           href="{% url 'submit_report' case.id %}">
+            Submit Information Report
+        </a>
+
+    {% endif %}
+
+
+    {% for entry in entries %}
+
+        <div class="card">
+
+            <h3>{{ entry.title }}</h3>
+
+            <p>{{ entry.information }}</p>
+
+            {% if entry.category %}
+                <p>Category: {{ entry.category }}</p>
+            {% endif %}
+
+            <p class="secondary">
+                Created by: {{ entry.created_by.username }}
+            </p>
+
+            <p class="secondary">
+                Last updated: {{ entry.updated_at }}
+            </p>
+
+            {% if entry.last_change_report %}
+                <p class="secondary">
+                    Last requested by:
+                    {{ entry.last_change_report.submitted_by.username }}
+                </p>
+            {% endif %}
+
+            {% if entry.last_updated_by %}
+                <p class="secondary">
+                    Last updated by:
+                    {{ entry.last_updated_by.username }}
+                </p>
+            {% endif %}
+
+            {% if is_supervisor %}
+
+                <a href="{% url 'edit_case_entry' entry.id %}">
+                    Edit Information
+                </a>
+
+                <form method="POST"
+                      action="{% url 'archive_case_entry' entry.id %}"
+                      style="margin-top:12px;">
+
+                    {% csrf_token %}
+
+                    <button class="danger" type="submit">
+                        Archive Entry
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <p>No approved information has been added to this case yet.</p>
+
+    {% endfor %}
+
+
+    <hr>
+
+    {% if is_supervisor %}
+
+        <h2>Submitted Reports</h2>
+
+        {% for report in reports %}
+
+            <div class="card">
+
+                <h3>{{ report.get_action_display }}: {{ report.title }}</h3>
+
+                <p>
+                    Submitted by:
+                    {{ report.submitted_by.username }}
+                </p>
+
+                <p>
+                    Status: {{ report.get_status_display }}
+                </p>
+
+                <p>
+                    Submitted: {{ report.submitted_at }}
+                </p>
+
+                {% if report.status == 'pending' %}
+
+                    <a href="{% url 'review_report' report.id %}">
+                        Review Report
+                    </a>
+
+                {% else %}
+
+                    <p>
+                        Reviewed by:
+                        {{ report.reviewed_by.username }}
+                    </p>
+
+                    {% if report.review_notes %}
+                        <p>
+                            Review notes: {{ report.review_notes }}
+                        </p>
+                    {% endif %}
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p>No reports have been submitted.</p>
+
+        {% endfor %}
+
+
+        <hr>
+
+        <h2>Assigned Investigators</h2>
+
+        {% for member in members %}
+
+            <div class="card">
+
+                <h3>{{ member.investigator.username }}</h3>
+
+                <p>
+                    Joined: {{ member.joined_at }}
+                </p>
+
+                <form method="POST"
+                      action="{% url 'remove_investigator' case.id member.investigator.id %}">
+
+                    {% csrf_token %}
+
+                    <button class="danger" type="submit">
+                        Remove Investigator
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% empty %}
+
+            <p>No investigators are assigned to this case.</p>
+
+        {% endfor %}
+
+
+        <hr>
+
+        <h2>Archived Case Information</h2>
+
+        {% for entry in archived_entries %}
+
+            <div class="card">
+
+                <h3>{{ entry.title }}</h3>
+
+                <p>{{ entry.information }}</p>
+
+                <p class="secondary">
+                    Archived information
+                </p>
+
+            </div>
+
+        {% empty %}
+
+            <p>No archived information.</p>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h2>My Submitted Reports</h2>
+
+        {% for report in reports %}
+
+            <div class="card">
+
+                <h3>{{ report.get_action_display }}: {{ report.title }}</h3>
+
+                <p>Status: {{ report.get_status_display }}</p>
+
+                <p>Submitted: {{ report.submitted_at }}</p>
+
+                {% if report.reviewed_at %}
+                    <p>Reviewed: {{ report.reviewed_at }}</p>
+                {% endif %}
+
+                {% if report.review_notes %}
+                    <p>
+                        Supervisor Notes:
+                        {{ report.review_notes }}
+                    </p>
+                {% endif %}
+
+                {% if report.status == 'pending' %}
+
+                    <a href="{% url 'edit_report' report.id %}">
+                        Edit Report
+                    </a>
+
+                    <form method="POST"
+                          action="{% url 'delete_report' report.id %}">
+
+                        {% csrf_token %}
+
+                        <button class="danger" type="submit">
+                            Delete Report
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p>You have not submitted any reports.</p>
+
+        {% endfor %}
+
+    {% endif %}
+
+</main>
+
+{% endblock %}

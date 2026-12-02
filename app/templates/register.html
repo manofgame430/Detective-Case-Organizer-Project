@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+
+<main>
+
+    <div class="card">
+
+        <h1>Create an Investigator Account</h1>
+
+        <p class="secondary">
+            Register to access the Detectives Archive.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Register
+            </button>
+
+        </form>
+
+        <p>
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+
+</main>
+
+{% endblock %}

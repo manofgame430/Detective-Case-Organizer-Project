@@ -1,0 +1,65 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Case Invitations{% endblock %}
+
+{% block body %}
+
+<main>
+
+    <h1>My Case Invitations</h1>
+
+    {% for invitation in invitations %}
+
+        <div class="card">
+
+            <h2>{{ invitation.case.title }}</h2>
+
+            <p>
+                Case Number:
+                {{ invitation.case.case_number }}
+            </p>
+
+            <p>
+                Invited by:
+                {{ invitation.invited_by.username }}
+            </p>
+
+            <p>
+                Invitation date:
+                {{ invitation.created_at }}
+            </p>
+
+            <form method="POST"
+                  action="{% url 'respond_invitation' invitation.id 'accept' %}">
+
+                {% csrf_token %}
+
+                <button type="submit">
+                    Accept Invitation
+                </button>
+
+            </form>
+
+            <form method="POST"
+                  action="{% url 'respond_invitation' invitation.id 'decline' %}">
+
+                {% csrf_token %}
+
+                <button class="danger" type="submit">
+                    Decline Invitation
+                </button>
+
+            </form>
+
+        </div>
+
+    {% empty %}
+
+        <p>You currently have no pending invitations.</p>
+
+    {% endfor %}
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block body %}
+
+<main>
+
+    <div class="card">
+
+        <h1>Detectives Archive</h1>
+
+        <p class="secondary">
+            Sign in to access your investigations.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <input type="hidden"
+                   name="next"
+                   value="{{ next }}">
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <p>
+            Don't have an account?
+            <a href="{% url 'register' %}">Register</a>
+        </p>
+
+    </div>
+
+</main>
+
+{% endblock %}

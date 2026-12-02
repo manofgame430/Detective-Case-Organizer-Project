@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="{% static 'app/css/style.css' %}">
+        <title>{% block title %}Detectives Archive{% endblock %}</title>
+    </head>
+
+    <body>
+
+        <nav>
+            <a href="{% url 'home' %}">
+                <strong>DETECTIVES ARCHIVE</strong>
+            </a>
+
+            {% if user.is_authenticated %}
+
+                <div>
+                    <a href="{% url 'home' %}">Dashboard</a>
+
+                    {% if not user.is_superuser %}
+                        <a href="{% url 'my_invitations' %}">
+                            Invitations
+                        </a>
+                    {% endif %}
+
+                    <form method="POST"
+                        action="{% url 'logout' %}"
+                        style="display:inline;">
+
+                        {% csrf_token %}
+
+                        <button type="submit">
+                            Logout
+                        </button>
+
+                    </form>
+                </div>
+
+            {% endif %}
+        </nav>
+
+        {% if messages %}
+            <div class="messages">
+
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+
+            </div>
+        {% endif %}
+        {% block body %}
+        {% endblock %}
+    </body>
+</html>

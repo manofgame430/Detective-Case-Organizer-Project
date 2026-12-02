@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Case Change Report{% endblock %}
+
+{% block body %}
+
+<main>
+
+    <div class="card">
+
+        <h1>Case Change Report</h1>
+
+        <h3>{{ case.title }}</h3>
+
+        <p>
+            Submit a proposed addition, update or removal
+            for the supervisor to review.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Submit Report
+            </button>
+
+        </form>
+
+        <a href="{% url 'case_detail' case.id %}">
+            Cancel
+        </a>
+
+    </div>
+
+</main>
+
+{% endblock %}

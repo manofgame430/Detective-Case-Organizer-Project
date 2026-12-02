@@ -1,0 +1,14 @@
+Investigators:
+Username: I1
+Password: Investigate
+
+Username: I2
+Password: Deduceing
+
+
+Investigative Supervisors:
+Username: John_Doe
+Password: ChiefSheriff
+
+Username: Jane_Doe
+Password: leadSuSpect

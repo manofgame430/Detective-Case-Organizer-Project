@@ -1,0 +1,81 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f7;
+    margin: 0;
+    color: #202936;
+}
+
+nav {
+    background: #192b40;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+}
+
+main {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin: 18px 0;
+    border-radius: 7px;
+    border: 1px solid #dce2e9;
+}
+
+button, .button {
+    background: #244563;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+input, textarea, select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin: 8px 0 18px;
+    border: 1px solid #ccd3dc;
+    border-radius: 4px;
+}
+
+.messages {
+    max-width: 1050px;
+    margin: 15px auto;
+    padding: 0 20px;
+}
+
+.message {
+    background: #e0eee4;
+    padding: 12px;
+    border-radius: 4px;
+}
+
+.secondary {
+    color: #677587;
+}
+
+.danger {
+    background: #922f35;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #dce2e9;
+    margin: 30px 0;
+}

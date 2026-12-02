@@ -1,0 +1,114 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Review Report{% endblock %}
+
+{% block body %}
+
+<main>
+
+    <div class="card">
+
+        <h1>Review Investigator Report</h1>
+
+        <h2>{{ report.title }}</h2>
+
+        <p>
+            Case: {{ report.case.case_number }}
+        </p>
+
+        <p>
+            Investigator:
+            {{ report.submitted_by.username }}
+        </p>
+
+        <p>
+            Action:
+            {{ report.get_action_display }}
+        </p>
+
+        {% if report.target_entry %}
+            <p>
+                Existing entry:
+                {{ report.target_entry.title }}
+            </p>
+        {% endif %}
+
+        <h3>Proposed Information</h3>
+
+        <p>{{ report.proposed_information }}</p>
+
+        <h3>Reason for Request</h3>
+
+        <p>{{ report.reason }}</p>
+
+        <p>
+            Status: {{ report.get_status_display }}
+        </p>
+
+    </div>
+
+
+    {% if report.status == 'pending' %}
+
+        <div class="card">
+
+            <h2>Review Decision</h2>
+
+            <form method="POST"
+                  action="{% url 'decide_report' report.id 'approve' %}">
+
+                {% csrf_token %}
+
+                <label for="approve_notes">
+                    Review notes
+                </label>
+
+                <textarea
+                    name="review_notes"
+                    id="approve_notes"
+                    rows="4"
+                ></textarea>
+
+                <button type="submit">
+                    Approve Report
+                </button>
+
+            </form>
+
+
+            <hr>
+
+            <form method="POST"
+                  action="{% url 'decide_report' report.id 'reject' %}">
+
+                {% csrf_token %}
+
+                <label for="reject_notes">
+                    Explain rejection
+                </label>
+
+                <textarea
+                    name="review_notes"
+                    id="reject_notes"
+                    rows="4"
+                    required
+                ></textarea>
+
+                <button class="danger" type="submit">
+                    Reject Report
+                </button>
+
+            </form>
+
+        </div>
+
+    {% endif %}
+
+    <a href="{% url 'case_detail' report.case.id %}">
+        Return to Case
+    </a>
+
+</main>
+
+{% endblock %}

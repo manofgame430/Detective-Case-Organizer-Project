@@ -1,0 +1,40 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Case File Entry{% endblock %}
+
+{% block body %}
+
+<main>
+
+    <div class="card">
+
+        {% if entry %}
+            <h1>Edit Case Information</h1>
+        {% else %}
+            <h1>Add Case Information</h1>
+        {% endif %}
+
+        <p>Case: {{ case.title }}</p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Save Case Information
+            </button>
+
+        </form>
+
+        <a href="{% url 'case_detail' case.id %}">
+            Cancel
+        </a>
+
+    </div>
+
+</main>
+
+{% endblock %}

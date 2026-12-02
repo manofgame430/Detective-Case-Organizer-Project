@@ -1,0 +1,32 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Create Case{% endblock %}
+
+{% block body %}
+
+<main>
+
+    <div class="card">
+
+        <h1>Create New Case</h1>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Create Case
+            </button>
+
+        </form>
+
+        <a href="{% url 'home' %}">Cancel</a>
+
+    </div>
+
+</main>
+
+{% endblock %}

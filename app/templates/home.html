@@ -1,0 +1,96 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+
+<main>
+
+    <h1>Welcome, {{ user.username }}</h1>
+
+    {% if is_supervisor %}
+
+        <h2>Investigative Supervisor Dashboard</h2>
+
+        <p class="secondary">
+            Manage your investigations and review investigator reports.
+        </p>
+
+        <a class="button" href="{% url 'create_case' %}">
+            Create New Case
+        </a>
+
+        <h2>Your Cases</h2>
+
+        {% for case in cases %}
+
+            <div class="card">
+
+                <h3>{{ case.title }}</h3>
+
+                <p>Case Number: {{ case.case_number }}</p>
+
+                <p>
+                    Status:
+                    {% if case.is_open %}
+                        Open
+                    {% else %}
+                        Closed
+                    {% endif %}
+                </p>
+
+                <a href="{% url 'case_detail' case.id %}">
+                    Open Case
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <p>You have not created any cases yet.</p>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h2>Investigator Dashboard</h2>
+
+        <p class="secondary">
+            View your assigned cases and submit information reports.
+        </p>
+
+        <h2>Assigned Cases</h2>
+
+        {% for membership in memberships %}
+
+            <div class="card">
+
+                <h3>{{ membership.case.title }}</h3>
+
+                <p>
+                    Case Number:
+                    {{ membership.case.case_number }}
+                </p>
+
+                <a href="{% url 'case_detail' membership.case.id %}">
+                    Open Global Case File
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <p>You have not been assigned to any cases.</p>
+
+            <a href="{% url 'my_invitations' %}">
+                Check Invitations
+            </a>
+
+        {% endfor %}
+
+    {% endif %}
+
+</main>
+
+{% endblock %}
